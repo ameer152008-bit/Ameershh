@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع زينب الشخصي</title>
+    <style>
+        /* إعدادات الألوان والخلفية */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #87CEEB; /* أزرق سمائي */
+            background-image: 
+                url('https://ibb.co/8nNg9nZW'), 
+                url('https://ibb.co/VfbcqTg'), 
+                url('https://ibb.co/7tkWn0D3');
+            background-repeat: no-repeat, no-repeat, no-repeat;
+            background-position: top left, bottom right, center right;
+            background-attachment: fixed;
+            background-size: 100px;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* حاوية المحتوى */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 4px solid #9370DB; /* أرجواني */
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            color: #4682B4;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: #f0f8ff;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 12px;
+            border-right: 5px solid #9370DB;
+        }
+
+        .age-highlight {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #9370DB;
+        }
+
+        .heart {
+            color: #9370DB;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <h1>زينب (أوبي) 🩵</h1>
+        <p>مرحباً بكم في عالمي الصغير!</p>
+
+        <div class="info-box">
+            <strong>📅 تاريخ الميلاد:</strong> 8 مارس 2011
+        </div>
+
+        <div class="info-box">
+            <strong>🎂 العمر الحالي:</strong> <span id="age" class="age-highlight">--</span> سنة
+        </div>
+
+        <div class="info-box">
+            <strong>🦊 الحيوان المفضل:</strong> الثعلب
+        </div>
+
+        <div class="info-box">
+            <strong>🎨 الألوان المفضلة:</strong> 
+            <span style="color: #87CEEB; font-weight: bold;">الأزرق السمائي</span> و 
+            <span style="color: #9370DB; font-weight: bold;">الأرجواني</span>
+        </div>
+
+        <div style="margin-top: 20px; font-size: 0.9em; color: #666;">
+            صنع بكل حب <span class="heart">💜</span>
+        </div>
+    </div>
+
+    <script>
+        // دالة حساب العمر تلقائياً
+        function calculateAge(birthDate) {
+            const today = new Date();
+            const birth = new Date(birthDate);
+            let age = today.getFullYear() - birth.getFullYear();
+            const monthDiff = today.getMonth() - birth.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+        // تحديث العمر في الصفحة (تاريخ ميلاد زينب 2011/3/8)
+        document.getElementById('age').innerText = calculateAge('2011-03-08');
+    </script>
+
+</body>
+</html>
